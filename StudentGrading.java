@@ -1,6 +1,6 @@
 public class StudentGrading {
     public boolean validateScore(double score) {
-        return score >= 0;
+        return score >= 0 && score <= 100;
     }
 
     public char calculateLetterGrade(double score) {
@@ -15,18 +15,17 @@ public class StudentGrading {
         } else if (score >= 45) {
             return 'E';
         } else {
-            return 'F';
+            return 'F'; 
         }
     }
 
     public void displayPerformanceMessage(char grade) {
-        System.out.println(grade);
+        System.out.println("You had grade: " + grade);
     }
 
     public void executeGradeReport(double score) {
-        char letterGrade = ' ';
         if (validateScore(score)) {
-            letterGrade = calculateLetterGrade(score);
+            char letterGrade = calculateLetterGrade(score);
             displayPerformanceMessage(letterGrade);
         } else {
             System.out.println("Invalid Score");
